@@ -46,10 +46,6 @@ def spawn_tube(tube_width = 75, gap_size = 200):
         720
     )) 
 
-# Create custom spawn_tube event
-spawn_timer = 2000
-SPAWN_TUBE = pygame.event.custom_type()
-pygame.time.set_timer(SPAWN_TUBE, spawn_timer)
 
 dt = clock.tick(60) / 1000
 while running:
@@ -61,21 +57,22 @@ while running:
             running = False
         if event.type == SPAWN_TUBE:
             spawn_tube()
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_SPACE:
-                bird_spd = -jump_force
 
+    # Draw bird
     pygame.draw.rect(
         screen,
         "red",
         bird_rect
     )
 
-    bird_spd += gravity * dt
+    # Get the model's output
+    # TODO
 
+    # Update bird position
+    bird_spd += gravity * dt
     bird_rect.y += bird_spd * dt
 
-
+    # Collision detection
     collide_1 = False
     collide_2 = False
     for i in range(0, len(tubes), 2):
@@ -91,6 +88,7 @@ while running:
             "purple", 
             tubes[i + 1]
         )
+
     if tubes:
         if tubes[0].x < -tubes[0].width:
             tubes.pop(0)
@@ -101,9 +99,6 @@ while running:
 
     if collide_1 or collide_2:
         print("Lost")
-
-    
-            
 
     pygame.display.flip()
     clock.tick(60) 
