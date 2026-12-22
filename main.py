@@ -46,6 +46,11 @@ def spawn_tube(tube_width = 75, gap_size = 200):
         720
     )) 
 
+# Create custom spawn_tube event
+spawn_timer = 2000
+SPAWN_TUBE = pygame.event.custom_type()
+pygame.time.set_timer(SPAWN_TUBE, spawn_timer)
+
 
 dt = clock.tick(60) / 1000
 while running:
